@@ -1,5 +1,6 @@
-const {test, expect} = require('@playwright/test');
+// const {test, expect} = require('@playwright/test');
 // const { test, expect } = require('@playwright/test');
+import {test, expect} from '@playwright/test';
 
 test('Sauce demo test', async ({page})=>{
 
@@ -16,13 +17,13 @@ test('Sauce demo test', async ({page})=>{
 
     const pageTitle = await page.title();
     // console.log(await pageTitle);
-    console.log(`The title of the page is ${await pageTitle}`);
+    console.log(`The title of the page is ${await pageTitle} - sauce-demo.spec.js:20`);
     await expect(pageTitle).toBe("Swag Labs");
 
     const itemsTitle = await page.locator(".inventory_item_name ").allTextContents();
-    console.log(`The list of items are ${itemsTitle}`);
-    console.log("##########");
-    console.log(`The first item name is ${itemsTitle[0]}`);
+    console.log(`The list of items are ${itemsTitle} - sauce-demo.spec.js:24`);
+    console.log("########## - sauce-demo.spec.js:25");
+    console.log(`The first item name is ${itemsTitle[0]} - sauce-demo.spec.js:26`);
 
 })
 
@@ -45,7 +46,7 @@ test('Sauce demo test-2', async ({page})=>{
 
     const itemsTitle = await page.locator(".inventory_item_name ").allTextContents();
     console.log(itemsTitle);
-    console.log("##########");
+    console.log("########## - sauce-demo.spec.js:49");
     console.log(itemsTitle[0]);
 
 })
